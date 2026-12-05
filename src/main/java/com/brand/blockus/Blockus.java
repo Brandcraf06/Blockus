@@ -30,13 +30,13 @@ public class Blockus implements ModInitializer {
     @Override
     public void onInitialize() {
 
-        Reflection.initialize(BlockusBlocks.class);
-        Reflection.initialize(BlockusItems.class);
-        Reflection.initialize(BlockusEntities.class);
-        Reflection.initialize(ColoredTilesBundle.class);
-        Reflection.initialize(BlockusEffects.class);
-        Reflection.initialize(BlockusFoliagePlacerType.class);
-        Reflection.initialize(BlockusGamerules.class);
+        BlockusBlocks.init();
+        BlockusItems.init();
+        BlockusEntities.init();
+        ColoredTilesBundle.init();
+        BlockusEffects.init();
+        BlockusFoliagePlacerType.init();
+        BlockusGamerules.init();
 
         BlockusItemGroups.init();
         BuildingBlocksGroup.init();

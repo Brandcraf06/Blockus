@@ -17,4 +17,8 @@ public record BlockusFoliagePlacerType<P extends FoliagePlacer>(MapCodec<P> code
     static {
         WHITE_OAK_FOLIAGE_PLACER = register("white_oak_foliage_placer", WhiteOakFoliagePlacer.CODEC);
     }
+
+    public static void init() {
+
+    }
 }

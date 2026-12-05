@@ -80,4 +80,8 @@ public class BlockusItems {
     public static ResourceKey<Item> getId(Item item) {
         return IDS.get(item);
     }
+
+    public static void init() {
+
+    }
 }
