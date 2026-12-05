@@ -572,6 +572,7 @@ public class BlockusModelProvider extends FabricModelProvider {
         this.createBarrier(modelGenerator, BlockusBlocks.CAUTION_BARRIER);
         this.createBarrier(modelGenerator, BlockusBlocks.ROAD_BARRIER);
         modelGenerator.registerSimpleItemModel(BlockusBlocks.PATH, ModelLocationUtils.getModelLocation(BlockusBlocks.PATH, "4"));
+        modelGenerator.createRotatedVariantBlock(BlockusBlocks.SNOW_PATH, TexturedModel.CUBE_BOTTOM_TOP_INDENTED.updateTexture((m) -> m.put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(Blocks.SNOW))));
     }
 
     @Override
