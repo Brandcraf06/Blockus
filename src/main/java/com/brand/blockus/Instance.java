@@ -161,6 +161,7 @@ public class Instance {
     public static void addFlattenables() {
         BlockTransformerHelper.registerFlattening(Blocks.DIRT_PATH, PATH.defaultBlockState());
         BlockTransformerHelper.registerFlattening(PATH, Blocks.DIRT.defaultBlockState());
+        BlockTransformerHelper.registerFlattening(Blocks.SNOW_BLOCK, SNOW_PATH.defaultBlockState());
     }
 
     public static void addOxidizables() {

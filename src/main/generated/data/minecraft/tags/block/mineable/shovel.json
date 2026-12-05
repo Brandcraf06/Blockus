@@ -1,6 +1,7 @@
 {
   "values": [
     "blockus:path",
+    "blockus:snow_path",
     "blockus:sugar_block",
     "blockus:redstone_sand",
     "blockus:legacy_first_grass_block",
