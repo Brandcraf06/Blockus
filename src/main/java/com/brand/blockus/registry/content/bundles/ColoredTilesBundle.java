@@ -120,6 +120,10 @@ public record ColoredTilesBundle(
         return BuiltInRegistries.BLOCK.getKey(block).getPath().replace("_concrete", "");
     }
 
+    public static void init() {
+
+    }
+
     public record Builder(Block tile1, Block tile2) {
 
         public ColoredTilesBundle register() {
