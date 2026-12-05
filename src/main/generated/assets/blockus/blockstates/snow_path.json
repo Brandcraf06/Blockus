@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "blockus:block/snow_path"
+      },
+      {
+        "model": "blockus:block/snow_path",
+        "y": 90
+      },
+      {
+        "model": "blockus:block/snow_path",
+        "y": 180
+      },
+      {
+        "model": "blockus:block/snow_path",
+        "y": 270
+      }
+    ]
+  }
+}

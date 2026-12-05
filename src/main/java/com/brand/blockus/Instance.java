@@ -194,8 +194,8 @@ public class Instance {
 // Other
 
         addStrippables();
-        addOxidizable();
-        addPathBlocks();
+        addOxidizables();
+        addFlattenables();
     }
 
     public static void addStrippables() {
@@ -208,7 +208,13 @@ public class Instance {
         }
     }
 
-    public static void addOxidizable() {
+    public static void addFlattenables() {
+        FlattenableBlockRegistry.register(Blocks.DIRT_PATH, PATH.defaultBlockState());
+        FlattenableBlockRegistry.register(PATH, Blocks.DIRT.defaultBlockState());
+        FlattenableBlockRegistry.register(Blocks.SNOW_BLOCK, SNOW_PATH.defaultBlockState());
+    }
+
+    public static void addOxidizables() {
         registerOxidizable(COPPER_BRICKS);
         registerOxidizable(COPPER_TUFF_BRICKS);
         registerOxidizable(COPPER_LANTERN_BLOCK.blocks());
@@ -225,10 +231,5 @@ public class Instance {
         registerOxidizable(block.stairs().blocks());
         registerOxidizable(block.slab().blocks());
         registerOxidizable(block.wall().blocks());
-    }
-
-    public static void addPathBlocks() {
-        FlattenableBlockRegistry.register(Blocks.DIRT_PATH, PATH.defaultBlockState());
-        FlattenableBlockRegistry.register(PATH, Blocks.DIRT.defaultBlockState());
     }
 }

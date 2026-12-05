@@ -451,6 +451,8 @@ public class BlockusBlockLootTableProvider extends FabricBlockLootSubProvider {
             blocks.forEach(this::dropWhenSilkTouch);
         }
 
+        this.add(SNOW_PATH, (block) -> this.createSingleItemTableWithSilkTouch(block, Items.SNOWBALL, ConstantValue.exactly(4.0F)));
+
         this.add(RAINBOW_PETALS, this.createSegmentedBlockDrops(RAINBOW_PETALS));
         this.add(RAINBOW_BED, this.createSinglePropConditionTable(RAINBOW_BED, BedBlock.PART, BedPart.HEAD));
 

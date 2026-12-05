@@ -565,6 +565,7 @@ public class BlockusModelProvider extends FabricModelProvider {
         this.createBarrier(modelGenerator, BlockusBlocks.CAUTION_BARRIER);
         this.createBarrier(modelGenerator, BlockusBlocks.ROAD_BARRIER);
         modelGenerator.registerSimpleItemModel(BlockusBlocks.PATH, ModelLocationUtils.getModelLocation(BlockusBlocks.PATH, "4"));
+        modelGenerator.blockStateOutput.accept(MultiVariantGenerator.dispatch(BlockusBlocks.SNOW_PATH, createRotatedVariants(plainModel(ModelLocationUtils.getModelLocation(BlockusBlocks.SNOW_PATH)))));
     }
 
     @Override

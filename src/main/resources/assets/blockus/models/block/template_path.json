@@ -1,7 +1,7 @@
-{   "parent": "block/block",
+{
+    "parent": "block/block",
     "textures": {
-        "particle": "block/dirt",
-        "bottom": "block/dirt"
+        "particle": "#side"
     },
     "elements": [
         {   "from": [ 0, 0, 0 ],

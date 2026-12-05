@@ -1,6 +1,7 @@
 {
   "parent": "blockus:block/template_path",
   "textures": {
+    "bottom": "minecraft:block/dirt",
     "top": "blockus:block/path2",
     "side": "blockus:block/path_side"
   }
