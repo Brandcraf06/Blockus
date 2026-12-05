@@ -1,0 +1,8 @@
+{
+  "parent": "blockus:block/template_path",
+  "textures": {
+    "bottom": "minecraft:block/snow",
+    "top": "blockus:block/snow_path_top",
+    "side": "blockus:block/snow_path_side"
+  }
+}

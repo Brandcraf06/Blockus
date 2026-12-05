@@ -207,7 +207,8 @@ public class BlockusBlocks extends BlockFactory {
     public static final BSSWBundle WATER_BRICKS = BSSWBundle.of("water_bricks", Blocks.STONE_BRICKS).register();
     public static final Block CHISELED_WATER_BRICKS = registerCopy("chiseled_water_bricks", BlockusBlocks.WATER_BRICKS.block());
 
-    // Snow Bricks
+    // Snow
+    public static final Block SNOW_PATH = registerCopy("snow_path", SnowPathBlock::new, Blocks.SNOW_BLOCK, p -> p.isViewBlocking(Blocks::always).isSuffocating(Blocks::always));
     public static final BSSWBundle SNOW_BRICKS = BSSWBundle.of("snow_bricks", Blocks.SNOW_BLOCK, 0.6f).register();
     public static final Block CHISELED_SNOW_BRICKS = registerCopy("chiseled_snow_bricks", SNOW_BRICKS.block());
     public static final Block SNOW_PILLAR = pillar("snow", SNOW_BRICKS.block());

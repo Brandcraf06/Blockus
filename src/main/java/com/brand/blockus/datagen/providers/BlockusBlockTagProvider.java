@@ -669,6 +669,7 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
 
         this.valueLookupBuilder(BlockTags.MINEABLE_WITH_SHOVEL)
             .add(PATH)
+            .add(SNOW_PATH)
             .add(SUGAR_BLOCK)
             .add(REDSTONE_SAND)
             .add(LEGACY_FIRST_GRASS_BLOCK)

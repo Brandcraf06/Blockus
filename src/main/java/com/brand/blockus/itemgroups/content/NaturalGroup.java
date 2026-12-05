@@ -9,6 +9,7 @@ public class NaturalGroup {
     public static void init() {
         CreativeModeTabEvents.modifyOutputEvent(BlockusItemGroups.BLOCKUS_NATURAL).register((entries) -> {
             entries.accept(BlockusBlocks.PATH);
+            entries.accept(BlockusBlocks.SNOW_PATH);
             entries.accept(BlockusBlocks.LIMESTONE.block());
             entries.accept(BlockusBlocks.MARBLE.block());
             entries.accept(BlockusBlocks.BLUESTONE.block());

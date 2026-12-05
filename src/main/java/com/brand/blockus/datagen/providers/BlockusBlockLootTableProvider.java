@@ -419,6 +419,8 @@ public class BlockusBlockLootTableProvider extends FabricBlockLootSubProvider {
             bundle.colorMap().values().forEach(this::addDropsWithSilkTouch);
         }
 
+        this.add(SNOW_PATH, (block) -> this.createSingleItemTableWithSilkTouch(block, Items.SNOWBALL, ConstantValue.exactly(4.0F)));
+
         this.add(RAINBOW_PETALS, this.createSegmentedBlockDrops(RAINBOW_PETALS));
         this.addPottedPlantDropsBatch(POTTED_WHITE_OAK_SAPLING, POTTED_RAINBOW_ROSE, POTTED_LEGACY_SAPLING, POTTED_LEGACY_ROSE, POTTED_LEGACY_BLUE_ROSE);
 

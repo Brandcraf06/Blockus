@@ -686,6 +686,7 @@ public class BlockusLangEnProvider extends FabricLanguageProvider {
 
         // Other
         translationBuilder.add(BlockusBlocks.PATH, "Path");
+        translationBuilder.add(BlockusBlocks.SNOW_PATH, "Snow Path");
         translationBuilder.add(BlockusBlocks.STARS_BLOCK, "Stars Block");
         translationBuilder.add(BlockusBlocks.ENDER_BLOCK, "Ender Block");
         translationBuilder.add(BlockusBlocks.CHARCOAL_BLOCK, "Block of Charcoal");

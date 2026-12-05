@@ -191,8 +191,8 @@ public class Instance {
 // Other
 
         addStrippables();
-        addOxidizable();
-        addPathBlocks();
+        addOxidizables();
+        addFlattenables();
     }
 
     public static void addStrippables() {
@@ -205,7 +205,13 @@ public class Instance {
         }
     }
 
-    public static void addOxidizable() {
+    public static void addFlattenables() {
+        FlattenableBlockRegistry.register(Blocks.DIRT_PATH, PATH.defaultBlockState());
+        FlattenableBlockRegistry.register(PATH, Blocks.DIRT.defaultBlockState());
+        FlattenableBlockRegistry.register(Blocks.SNOW_BLOCK, SNOW_PATH.defaultBlockState());
+    }
+
+    public static void addOxidizables() {
         registerOxidizable(COPPER_BRICKS, EXPOSED_COPPER_BRICKS, WEATHERED_COPPER_BRICKS, OXIDIZED_COPPER_BRICKS);
         registerOxidizable(COPPER_TUFF_BRICKS, EXPOSED_COPPER_TUFF_BRICKS, WEATHERED_COPPER_TUFF_BRICKS, OXIDIZED_COPPER_TUFF_BRICKS);
         COPPER_LANTERN_BLOCK.getOxidizingMap().forEach(OxidizableBlocksRegistryImpl::registerNextStage);
@@ -229,10 +235,5 @@ public class Instance {
         registerOxidizable(block.stairs(), exposed.stairs(), weathered.stairs(), oxidized.stairs(), block.stairsWaxed(), exposed.stairsWaxed(), weathered.stairsWaxed(), oxidized.stairsWaxed());
         registerOxidizable(block.slab(), exposed.slab(), weathered.slab(), oxidized.slab(), block.slabWaxed(), exposed.slabWaxed(), weathered.slabWaxed(), oxidized.slabWaxed());
         registerOxidizable(block.wall(), exposed.wall(), weathered.wall(), oxidized.wall(), block.wallWaxed(), exposed.wallWaxed(), weathered.wallWaxed(), oxidized.wallWaxed());
-    }
-
-    public static void addPathBlocks() {
-        FlattenableBlockRegistry.register(Blocks.DIRT_PATH, PATH.defaultBlockState());
-        FlattenableBlockRegistry.register(PATH, Blocks.DIRT.defaultBlockState());
     }
 }
