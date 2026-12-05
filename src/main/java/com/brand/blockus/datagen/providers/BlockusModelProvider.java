@@ -26,6 +26,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.random.Weighted;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
@@ -571,7 +573,7 @@ public class BlockusModelProvider extends FabricModelProvider {
         BlockusBlocks.COPPER_GATE.blocks().zipUnwaxedWaxed((unwaxed, waxed) -> this.createCopperGate(modelGenerator, unwaxed, waxed));
         this.createBarrier(modelGenerator, BlockusBlocks.CAUTION_BARRIER);
         this.createBarrier(modelGenerator, BlockusBlocks.ROAD_BARRIER);
-        modelGenerator.registerSimpleItemModel(BlockusBlocks.PATH, ModelLocationUtils.getModelLocation(BlockusBlocks.PATH, "4"));
+        this.createPathBlock(modelGenerator);
         modelGenerator.createRotatedVariantBlock(BlockusBlocks.SNOW_PATH, TexturedModel.CUBE_BOTTOM_TOP_INDENTED.updateTexture((m) -> m.put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(Blocks.SNOW))));
     }
 
@@ -652,6 +654,26 @@ public class BlockusModelProvider extends FabricModelProvider {
             .select(7, plainVariant(ModelLocationUtils.getModelLocation(block, "_slice7")))
             .select(8, plainVariant(ModelLocationUtils.getModelLocation(block, "_slice8")))));
         modelGenerator.registerSimpleItemModel(block, TexturedModel.CUBE.create(block, modelGenerator.modelOutput));
+    }
+
+    public static Identifier PathBlockModel(BlockModelGenerators modelGenerator, Block block, Material bottom, String suffix) {
+        return TexturedModel.CUBE_BOTTOM_TOP_INDENTED.updateTexture(m -> m.put(TextureSlot.BOTTOM, bottom).put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, suffix))).createWithSuffix(block, suffix, modelGenerator.modelOutput);
+    }
+
+    public final void createPathBlock(BlockModelGenerators modelGenerator) {
+        Block block = BlockusBlocks.PATH;
+        Material dirt = TextureMapping.getBlockTexture(Blocks.DIRT);
+        modelGenerator.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, new MultiVariant(WeightedList.of(
+            new Weighted<>(plainModel(PathBlockModel(modelGenerator, block, dirt, "1")), 9),
+            new Weighted<>(plainModel(PathBlockModel(modelGenerator, block, dirt, "2")), 4),
+            new Weighted<>(plainModel(PathBlockModel(modelGenerator, block, dirt, "3")), 7),
+            new Weighted<>(plainModel(PathBlockModel(modelGenerator, block, dirt, "4")), 4),
+            new Weighted<>(plainModel(PathBlockModel(modelGenerator, block, dirt, "5")), 3),
+            new Weighted<>(plainModel(PathBlockModel(modelGenerator, block, dirt, "6")), 6),
+            new Weighted<>(plainModel(PathBlockModel(modelGenerator, block, dirt, "7")), 4),
+            new Weighted<>(plainModel(PathBlockModel(modelGenerator, block, dirt, "8")), 4)
+        ))));
+        modelGenerator.registerSimpleItemModel(block, ModelLocationUtils.getModelLocation(block, "4"));
     }
 
     public final void createAmethystLamp(BlockModelGenerators modelGenerator) {
