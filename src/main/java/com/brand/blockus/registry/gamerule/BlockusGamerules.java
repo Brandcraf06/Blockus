@@ -9,5 +9,9 @@ public class BlockusGamerules {
 
     public static final GameRuleCategory BLOCKUS_CATEGORY = new GameRuleCategory(Blockus.id("blockus"));
     public static final GameRule<Boolean> ENABLE_ASPHALT_SPRINT = GameRuleBuilder.forBoolean(true).category(BLOCKUS_CATEGORY).buildAndRegister(Blockus.id("enable_asphalt_sprint"));
+
+    public static void init() {
+
+    }
 }
 

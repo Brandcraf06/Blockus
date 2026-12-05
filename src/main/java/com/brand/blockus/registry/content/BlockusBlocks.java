@@ -696,4 +696,7 @@ public class BlockusBlocks extends BlockFactory {
     public static final ColorBlockItemCollection COLORED_TILES = registerDyedBlocks(BlockusIds.COLORED_TILES, BlockBuilder::registerBlock, Blocks.CONCRETE);
     public static final Block RAINBOW_COLORED_TILES = registerCopy("rainbow_colored_tiles", HorizontalAxisBlock::new, Blocks.CONCRETE.lightBlue());
 
+    public static void init() {
+
+    }
 }
