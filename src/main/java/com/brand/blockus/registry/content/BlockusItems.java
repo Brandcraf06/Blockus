@@ -58,4 +58,8 @@ public class BlockusItems {
     public static Item register(String name) {
         return register(name, Item::new, new Item.Properties());
     }
+
+    public static void init() {
+
+    }
 }

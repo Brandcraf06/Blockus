@@ -50,4 +50,8 @@ public class BlockusEntities {
     public static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
         return register(ResourceKey.create(Registries.ENTITY_TYPE, Blockus.id(name)), builder);
     }
+
+    public static void init() {
+
+    }
 }

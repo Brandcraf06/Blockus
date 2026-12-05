@@ -15,4 +15,8 @@ public class BlockusEffects {
     public static Holder<MobEffect> register(String name, MobEffect effect) {
         return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Blockus.id(name), effect);
     }
+
+    public static void init() {
+
+    }
 }

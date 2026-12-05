@@ -672,4 +672,8 @@ public class BlockusBlocks extends BlockFactory {
      */
     public static final StainedBlockBundle COLORED_TILES = StainedBlockBundle.of("colored_tiles", (id, color) -> BlockFactory.registerCopy(id, BlockMaps.CONCRETE_MAP.get(color)));
     public static final Block RAINBOW_COLORED_TILES = registerCopy("rainbow_colored_tiles", HorizontalAxisBlock::new, Blocks.LIGHT_BLUE_CONCRETE);
+
+    public static void init() {
+        
+    }
 }

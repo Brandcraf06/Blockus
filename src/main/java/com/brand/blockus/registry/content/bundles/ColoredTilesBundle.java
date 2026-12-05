@@ -119,6 +119,10 @@ public record ColoredTilesBundle(
         return BuiltInRegistries.BLOCK.getKey(block).getPath().replace("_concrete", "");
     }
 
+    public static void init() {
+        
+    }
+
     public static class Builder {
         public final Block tile1;
         public final Block tile2;
