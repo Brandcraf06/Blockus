@@ -168,7 +168,7 @@ public class BlockusWorldgenProvider extends FabricDynamicRegistryProvider {
         Holder<Feature> limestone = configuredFeatures.getOrThrow(LIMESTONE);
         Holder<Feature> iceCaveLimestone = configuredFeatures.getOrThrow(ICE_CAVE_LIMESTONE);
         List<PlacementModifier> depositUpperModifiers = rareOrePlacement(6, HeightRangePlacement.uniform(VerticalAnchor.absolute(64), VerticalAnchor.absolute(128)));
-        List<PlacementModifier> depositLowerModifiers = commonOrePlacement(2, HeightRangePlacement.uniform(VerticalAnchor.absolute(0), VerticalAnchor.absolute(60)));
+        List<PlacementModifier> depositLowerModifiers = commonOrePlacement(2, HeightRangePlacement.uniform(VerticalAnchor.absolute(0), VerticalAnchor.absolute(64)));
 
         PlacementUtils.register(context, PLACED_LIMESTONE_UPPER, limestone, depositUpperModifiers);
         PlacementUtils.register(context, PLACED_ICE_CAVE_LIMESTONE_UPPER, iceCaveLimestone, depositUpperModifiers);
