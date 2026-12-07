@@ -1,6 +1,6 @@
 package com.brand.blockus.blocks.generator;
 
-import com.brand.blockus.worldgen.BlockusWorldgenFeatures;
+import com.brand.blockus.worldgen.BlockusWorldgenProvider;
 import net.minecraft.world.level.block.grower.TreeGrower;
 
 import java.util.Optional;
@@ -10,7 +10,7 @@ public final class BlockusTreeGrower {
     public static final TreeGrower LEGACY_OAK;
 
     static {
-        WHITE_OAK = new TreeGrower("white_oak", Optional.empty(), Optional.of(BlockusWorldgenFeatures.WHITE_OAK), Optional.empty());
-        LEGACY_OAK = new TreeGrower("legacy_oak", Optional.empty(), Optional.of(BlockusWorldgenFeatures.LEGACY_OAK), Optional.empty());
+        WHITE_OAK = new TreeGrower("white_oak", Optional.empty(), Optional.of(BlockusWorldgenProvider.WHITE_OAK), Optional.empty());
+        LEGACY_OAK = new TreeGrower("legacy_oak", Optional.empty(), Optional.of(BlockusWorldgenProvider.LEGACY_OAK), Optional.empty());
     }
 }
