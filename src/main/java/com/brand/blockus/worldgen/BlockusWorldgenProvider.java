@@ -34,6 +34,7 @@ import net.minecraft.world.level.levelgen.feature.treedecorators.AlterGroundDeco
 import net.minecraft.world.level.levelgen.feature.treedecorators.AttachedToLogsDecorator;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import net.minecraft.world.level.levelgen.placement.*;
+import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 
 import java.util.List;
@@ -46,12 +47,17 @@ public class BlockusWorldgenProvider extends FabricDynamicRegistryProvider {
     public static final ResourceKey<Feature> LIMESTONE = configured("ore_limestone");
     public static final ResourceKey<PlacedFeature> PLACED_LIMESTONE_UPPER = placed("ore_limestone_upper");
     public static final ResourceKey<PlacedFeature> PLACED_LIMESTONE_LOWER = placed("ore_limestone_lower");
+    public static final ResourceKey<Feature> ICE_CAVE_LIMESTONE = configured("ice_cave_ore_limestone");
+    public static final ResourceKey<PlacedFeature> PLACED_ICE_CAVE_LIMESTONE_UPPER = placed("ice_cave_ore_limestone_upper");
+    public static final ResourceKey<PlacedFeature> PLACED_ICE_CAVE_LIMESTONE_LOWER = placed("ice_cave_ore_limestone_lower");
 
     public static final ResourceKey<Feature> MARBLE = configured("ore_marble");
     public static final ResourceKey<PlacedFeature> PLACED_MARBLE = placed("ore_marble");
 
     public static final ResourceKey<Feature> BLUESTONE = configured("ore_bluestone");
     public static final ResourceKey<PlacedFeature> PLACED_BLUESTONE = placed("ore_bluestone");
+    public static final ResourceKey<Feature> ICE_CAVE_BLUESTONE = configured("ice_cave_ore_bluestone");
+    public static final ResourceKey<PlacedFeature> PLACED_ICE_CAVE_BLUESTONE = placed("ice_cave_ore_bluestone");
 
     public static final ResourceKey<Feature> VIRIDITE = configured("ore_viridite");
     public static final ResourceKey<PlacedFeature> PLACED_VIRIDITE = placed("ore_viridite");
@@ -93,12 +99,17 @@ public class BlockusWorldgenProvider extends FabricDynamicRegistryProvider {
         entries.add(registries.lookupOrThrow(Registries.FEATURE), LIMESTONE);
         entries.add(registries.lookupOrThrow(Registries.PLACED_FEATURE), PLACED_LIMESTONE_UPPER);
         entries.add(registries.lookupOrThrow(Registries.PLACED_FEATURE), PLACED_LIMESTONE_LOWER);
+        entries.add(registries.lookupOrThrow(Registries.FEATURE), ICE_CAVE_LIMESTONE);
+        entries.add(registries.lookupOrThrow(Registries.PLACED_FEATURE), PLACED_ICE_CAVE_LIMESTONE_UPPER);
+        entries.add(registries.lookupOrThrow(Registries.PLACED_FEATURE), PLACED_ICE_CAVE_LIMESTONE_LOWER);
 
         entries.add(registries.lookupOrThrow(Registries.FEATURE), MARBLE);
         entries.add(registries.lookupOrThrow(Registries.PLACED_FEATURE), PLACED_MARBLE);
 
         entries.add(registries.lookupOrThrow(Registries.FEATURE), BLUESTONE);
         entries.add(registries.lookupOrThrow(Registries.PLACED_FEATURE), PLACED_BLUESTONE);
+        entries.add(registries.lookupOrThrow(Registries.FEATURE), ICE_CAVE_BLUESTONE);
+        entries.add(registries.lookupOrThrow(Registries.PLACED_FEATURE), PLACED_ICE_CAVE_BLUESTONE);
 
         entries.add(registries.lookupOrThrow(Registries.FEATURE), VIRIDITE);
         entries.add(registries.lookupOrThrow(Registries.FEATURE), VIRIDITE_EXTRA);
@@ -127,13 +138,22 @@ public class BlockusWorldgenProvider extends FabricDynamicRegistryProvider {
     }
 
     public static void bootstrapFeatures(BootstrapContext<Feature> context) {
+        RuleTest naturalStone = new TagMatchTest(BlockTags.BASE_STONE_OVERWORLD);
+        RuleTest naturalStoneOrIce = RuleTest.anyOf(naturalStone, new TagMatchTest(BlockTags.ICE_CAVE_ORE_REPLACEABLES));
+        RuleTest naturalDeepslate = new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES);
+
         HolderGetter<BlockStateProvider> blockStateProviders = context.lookup(Registries.BLOCK_STATE_PROVIDER);
         Holder<BlockStateProvider> belowTrunkProvider = blockStateProviders.getOrThrow(BlockStateProviders.SOIL_BENEATH_TREE);
-        context.register(LIMESTONE, new OreFeature(new TagMatchTest(BlockTags.BASE_STONE_OVERWORLD), BlockusBlocks.LIMESTONE.block().defaultBlockState(), 64));
-        context.register(MARBLE, new OreFeature(new TagMatchTest(BlockTags.BASE_STONE_OVERWORLD), BlockusBlocks.MARBLE.block().defaultBlockState(), 64));
-        context.register(BLUESTONE, new OreFeature(new TagMatchTest(BlockTags.BASE_STONE_OVERWORLD), BlockusBlocks.BLUESTONE.block().defaultBlockState(), 64));
-        context.register(VIRIDITE, new OreFeature(new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES), BlockusBlocks.VIRIDITE.block().defaultBlockState(), 33));
-        context.register(VIRIDITE_EXTRA, new OreFeature(new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES), BlockusBlocks.VIRIDITE.block().defaultBlockState(), 42));
+
+        context.register(LIMESTONE, new OreFeature(naturalStone, BlockusBlocks.LIMESTONE.block().defaultBlockState(), 64));
+        context.register(ICE_CAVE_LIMESTONE, new OreFeature(naturalStoneOrIce, BlockusBlocks.LIMESTONE.block().defaultBlockState(), 33));
+
+        context.register(MARBLE, new OreFeature(naturalStone, BlockusBlocks.MARBLE.block().defaultBlockState(), 64));
+        context.register(BLUESTONE, new OreFeature(naturalStone, BlockusBlocks.BLUESTONE.block().defaultBlockState(), 64));
+        context.register(ICE_CAVE_BLUESTONE, new OreFeature(naturalStoneOrIce, BlockusBlocks.BLUESTONE.block().defaultBlockState(), 64));
+
+        context.register(VIRIDITE, new OreFeature(naturalDeepslate, BlockusBlocks.VIRIDITE.block().defaultBlockState(), 33));
+        context.register(VIRIDITE_EXTRA, new OreFeature(naturalDeepslate, BlockusBlocks.VIRIDITE.block().defaultBlockState(), 42));
 
         context.register(WHITE_OAK, createWhiteOak(belowTrunkProvider).build());
         context.register(FALLEN_WHITE_OAK, createFallenTrees(BlockusBlocks.WHITE_OAK_LOG, 4, 9).build());
@@ -146,18 +166,26 @@ public class BlockusWorldgenProvider extends FabricDynamicRegistryProvider {
 
         // limestone
         Holder<Feature> limestone = configuredFeatures.getOrThrow(LIMESTONE);
-        PlacementUtils.register(context, PLACED_LIMESTONE_UPPER, limestone, modifiersWithRarity(6, HeightRangePlacement.uniform(VerticalAnchor.absolute(64), VerticalAnchor.absolute(128))));
-        PlacementUtils.register(context, PLACED_LIMESTONE_LOWER, limestone, modifiersWithCount(2, HeightRangePlacement.uniform(VerticalAnchor.absolute(0), VerticalAnchor.absolute(64))));
+        Holder<Feature> iceCaveLimestone = configuredFeatures.getOrThrow(ICE_CAVE_LIMESTONE);
+        List<PlacementModifier> depositUpperModifiers = rareOrePlacement(6, HeightRangePlacement.uniform(VerticalAnchor.absolute(64), VerticalAnchor.absolute(128)));
+        List<PlacementModifier> depositLowerModifiers = commonOrePlacement(2, HeightRangePlacement.uniform(VerticalAnchor.absolute(0), VerticalAnchor.absolute(60)));
 
-        // limestone
-        PlacementUtils.register(context, PLACED_MARBLE, configuredFeatures.getOrThrow(MARBLE), modifiersWithCount(2, HeightRangePlacement.uniform(VerticalAnchor.absolute(0), VerticalAnchor.absolute(64))));
+        PlacementUtils.register(context, PLACED_LIMESTONE_UPPER, limestone, depositUpperModifiers);
+        PlacementUtils.register(context, PLACED_ICE_CAVE_LIMESTONE_UPPER, iceCaveLimestone, depositUpperModifiers);
+        PlacementUtils.register(context, PLACED_LIMESTONE_LOWER, limestone, depositLowerModifiers);
+        PlacementUtils.register(context, PLACED_ICE_CAVE_LIMESTONE_LOWER, iceCaveLimestone, depositLowerModifiers);
+
+        // marble
+        PlacementUtils.register(context, PLACED_MARBLE, configuredFeatures.getOrThrow(MARBLE), commonOrePlacement(2, HeightRangePlacement.uniform(VerticalAnchor.absolute(0), VerticalAnchor.absolute(64))));
 
         // bluestone
-        PlacementUtils.register(context, PLACED_BLUESTONE, configuredFeatures.getOrThrow(BLUESTONE), modifiersWithCount(2, HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.absolute(0))));
+        List<PlacementModifier> oreBluestoneModifiers = commonOrePlacement(2, HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.absolute(0)));
+        PlacementUtils.register(context, PLACED_BLUESTONE, configuredFeatures.getOrThrow(BLUESTONE), oreBluestoneModifiers);
+        PlacementUtils.register(context, PLACED_ICE_CAVE_BLUESTONE, configuredFeatures.getOrThrow(ICE_CAVE_BLUESTONE), oreBluestoneModifiers);
 
         // viridite
-        PlacementUtils.register(context, PLACED_VIRIDITE, configuredFeatures.getOrThrow(VIRIDITE), modifiersWithCount(1, HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.absolute(-16))));
-        PlacementUtils.register(context, PLACED_VIRIDITE_EXTRA, configuredFeatures.getOrThrow(VIRIDITE_EXTRA), modifiersWithCount(2, HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.absolute(-16))));
+        PlacementUtils.register(context, PLACED_VIRIDITE, configuredFeatures.getOrThrow(VIRIDITE), commonOrePlacement(1, HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.absolute(-16))));
+        PlacementUtils.register(context, PLACED_VIRIDITE_EXTRA, configuredFeatures.getOrThrow(VIRIDITE_EXTRA), commonOrePlacement(2, HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.absolute(-16))));
 
         // white oak
         Holder<Feature> whiteOak = configuredFeatures.getOrThrow(WHITE_OAK);
@@ -173,16 +201,16 @@ public class BlockusWorldgenProvider extends FabricDynamicRegistryProvider {
         PlacementUtils.register(context, PLACED_RAINBOW_ROSE, configuredFeatures.getOrThrow(RAINBOW_ROSE), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome(), CountPlacement.of(12), OffsetPlacement.ofTriangle(7, 2), BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE));
     }
 
-    private static List<PlacementModifier> modifiers(PlacementModifier countModifier, PlacementModifier heightModifier) {
-        return List.of(countModifier, InSquarePlacement.spread(), heightModifier, BiomeFilter.biome());
+    private static List<PlacementModifier> orePlacement(final PlacementModifier frequencyModifier, final PlacementModifier heightRange) {
+        return List.of(frequencyModifier, InSquarePlacement.spread(), heightRange, BiomeFilter.biome());
     }
 
-    public static List<PlacementModifier> modifiersWithCount(int count, PlacementModifier heightModifier) {
-        return modifiers(CountPlacement.of(count), heightModifier);
+    private static List<PlacementModifier> commonOrePlacement(final int count, final PlacementModifier heightRange) {
+        return orePlacement(CountPlacement.of(count), heightRange);
     }
 
-    public static List<PlacementModifier> modifiersWithRarity(int chance, PlacementModifier heightModifier) {
-        return modifiers(RarityFilter.onAverageOnceEvery(chance), heightModifier);
+    private static List<PlacementModifier> rareOrePlacement(final int rarity, final PlacementModifier heightRange) {
+        return orePlacement(RarityFilter.onAverageOnceEvery(rarity), heightRange);
     }
 
     public static ResourceKey<Feature> configured(String name) {
